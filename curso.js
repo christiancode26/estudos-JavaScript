@@ -507,3 +507,109 @@ const timePosted = review.timePosted;
 //const {author, title, timePosted} = review; *Jeito mais facil 
 
 console.log(`${author} posted a review titled, ${title} at ${timePosted}`);
+
+//ESTRUTURA DE DADOS
+
+//Metodos que exitem em arrays.
+//forEach() *Permite fazer um loop sobre cada um de seus membros.
+const fruits = ['kiwi', 'mango', 'apple', 'pear'];
+function appendIndex(fruit, index) {//O primeiro parametro é o própio item atual da matriz o segundo é o indice(opcional).
+    console.log(`${index}. ${fruit}`)
+}
+fruits.forEach(appendIndex)
+
+//Outra forma de fazer, torna o código mais compacto mas deixa a leitura mais dificil.
+const veggies = ['onion', 'garlic', 'potato'];
+veggies.forEach(function(veggie, index) {
+    console.log(`${index}, ${veggie}`);
+});
+
+//filter() *Filtra a matriz com base em um teste especifico, os items que passam no teste são retornados.
+const nums = [0, 10, 20, 30, 40, 50];
+const result = nums.filter(function(num){//num representa o parâmetro para elementos individuais do array que estão sendo verificados pela função
+    return num > 20;//Retorna apenas os maiores que 20
+});
+console.log(result);
+
+//map *É usado para mapear cada item da matriz para outro item da matriz, com base em qualquer trabalho realizado dentro da função que é passada para o mapa como parâmetro.
+[0, 10, 20, 30, 40, 50].map(function(num){
+    return num / 10 //Retorna todos os numeros da matriz dividido por 10
+});
+
+//A escolha de uma estrutura de dados adequada afeta o própio código que você pode escrever.
+//Isso ocorre porque a própia estrutura de dados vem com algumas funcionalidades integradas que facilitam
+//a execução de determinadas tarefas ou dificultam ou até impossibilitam a conversão do código em uma estrutura de dados
+
+//Trabalhos com objetos 
+const resultado = [];
+const drone = {
+    speed: 100,
+    color: 'yellow'
+}
+const droneKeys = Object.keys(drone);//Transforma um objeto em uma matriz
+droneKeys.forEach(function(key){
+    resultado.push(key, drone[key])
+});
+console.log(resultado);
+//Ter de fazer algo assim significa que voce não escolheu a estrutura de dados correta para trabalhar em seu código.
+//Ou as vezes você não teve escolha da estruturas de dados com qual esta trabalhando 
+
+//Trabalhos com mapas
+
+//Para criar um novo mapa 
+new Map(); //Um mapa pode parecer muito semelhante a um objeto, entretanto ele não tem herança, nem protótipos, isso o torna util para armazenamento de dados
+
+//Exp
+let bestBoxers = new Map();
+bestBoxers.set(1, "The Champion");
+bestBoxers.set(2, "The Runner-up");
+bestBoxers.set(3, "The third place");
+
+console.log(bestBoxers);//Mostra todos os indices
+
+//Para obter um valor especifico use o metodo get()
+bestBoxers.get(1); //The Champion
+
+//Trabalho com conjuntos 
+
+//Para criar um conjunto 
+new Set(); //Um conjunto é uma coleção de valores exclusivos
+
+//Exp *Set pode aceitar uma matriz, por exemplo
+const repetitiveFruits = ['apple', 'pear', 'apple', 'pear', 'plum', 'apple'];
+const uniqueFruits = new Set(repetitiveFruits);//Filtra rapidamente uma matriz buscando por membros exclusivos
+console.log(uniqueFruits);
+
+//OPERADOR SPREAD
+//O operador spread é representado por três pontos (...) e permite "espalhar" os elementos de um array ou as propriedades de um objeto.
+//Ele é usado para copiar propriedades de objetos ou expandir itens de arrays de forma simples e concisa.
+//Exp
+const tarefasIniciais = ["Comprar mantimentos", "Enviar e-mails", "Reunião às 15h"];
+const novasTarefas = ["Preparar apresentação", "Ligar para o cliente"];
+
+const todasTarefas = [...tarefasIniciais, ...novasTarefas];
+console.log(todasTarefas);
+// Saída: ["Comprar mantimentos", "Enviar e-mails", "Reunião às 15h", "Preparar apresentação", "Ligar para o cliente"]
+//Com o operador spread, é possível passar todos os elementos de um array para uma função de forma direta, sem listar cada elemento.
+
+//OPERADOR REST
+
+//Uso do operador com arrays:
+//Permite desestruturar um array, extraindo alguns elementos em variáveis individuais e agrupando o restante em um novo array.
+//Exemplo: separar os três primeiros lugares de uma lista de atrações e agrupar o restante em um array para uma segunda visita.
+
+//Uso do operador com funções:
+//Pode ser usado como parâmetro para capturar um número indefinido de argumentos em um array.
+//Deve ser sempre o último parâmetro na definição da função para evitar erros.
+
+//Exp
+const lugares = ["Coliseu", "Fórum Romano", "Vaticano", "Fontana di Trevi", "Panteão", "Piazza Venezia", "Monte Palatino"];
+
+// Aqui usamos a desestruturação com o operador rest
+const [primeiro, segundo, terceiro, ...segundaVisita] = lugares;//Pegamos os três primeiros itens da lista e guardamos em variaveis separadas
+//O ...segundaVisita pega o que sobrou da lista e coloca em um novo array.
+
+console.log(primeiro); // "Coliseu"
+console.log(segundo);  // "Fórum Romano"
+console.log(terceiro); // "Vaticano"
+console.log(segundaVisita); // ["Fontana di Trevi", "Panteão", "Piazza Venezia", "Monte Palatino"]
