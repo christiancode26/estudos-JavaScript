@@ -613,3 +613,46 @@ console.log(primeiro); // "Coliseu"
 console.log(segundo);  // "Fórum Romano"
 console.log(terceiro); // "Vaticano"
 console.log(segundaVisita); // ["Fontana di Trevi", "Panteão", "Piazza Venezia", "Monte Palatino"]
+
+//Unir matrizes usando o operador spread *È usado a mesma sintaxe para unir objetos
+const frutas = ['apple', 'pear', 'plum'];
+const berries = ['blueberry', 'strawberry'];
+const fruitsAndBerries = [...frutas, ...berries];
+console.log(fruitsAndBerries);
+
+//Adicione novos membros na matriz sem usar o metodo push
+let vegetais = ['onion', 'parsley'];
+vegetais = [...vegetais, 'carrot', 'beetroot'];
+console.log(vegetais);
+
+//Converta uma string em uma matriz
+const greeting = 'Hello';
+const arrayOfChars = [...greeting];
+console.log(arrayOfChars);
+
+//Copie um objeto ou uma matriz em uma matriz separada 
+const car1 = {
+    speed: 200,
+    color: 'yellow'
+}
+const anotherCar = {...car1};
+car1.speed = 201;
+console.log(car1.speed, anotherCar.speed);
+
+//MODULOS 
+
+//Histórico e Problemas Antes dos Módulos
+//Antes dos módulos, funções definidas no objeto global window causavam conflitos, especialmente com múltiplas bibliotecas ou desenvolvedores.
+//Tentativas como CommonJS surgiram para resolver isso no ambiente servidor (Node.js), mas não são compatíveis diretamente com navegadores.
+
+//Conceito e Vantagens dos Módulos ES6
+//Módulos são unidades independentes de código que podem ser reutilizadas, adicionadas, removidas ou substituídas sem afetar o restante do programa.
+//Eles ajudam a organizar o código e evitar conflitos globais, facilitando o desenvolvimento de aplicações complexas.
+
+//MANIPULÇÃO DOM 
+//O DOM funciona como um "controle remoto" para a página web, permitindo alterar partes específicas do conteúdo, como imagens e títulos.
+//Ele representa a estrutura HTML da página como um objeto JavaScript em forma de árvore, que o navegador cria automaticamente ao carregar a página.
+
+//Interagindo com o DOM
+//É possível interagir com o DOM usando a aba Elements nas ferramentas de desenvolvedor do navegador, que oferece uma interface gráfica.
+//Também se pode usar a aba Console para digitar comandos JavaScript que manipulam o DOM diretamente via código.
